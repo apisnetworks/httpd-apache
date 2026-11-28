@@ -23,7 +23,7 @@
 Summary: Apache HTTP Server
 Name: httpd
 Version: 2.4.71
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch: %{epoch}
 URL: http://httpd.apache.org/
 Vendor: Apache Software Foundation
@@ -49,6 +49,7 @@ Patch5: httpd-2.4-suexec-pam.patch
 Patch6: httpd-2.4.58-server-addr-expr.patch
 Patch7: log-quota-bypass.patch
 Patch8: httpd-msec-time.patch
+Patch9: httpd-reset-uri.patch
 
 License: Apache License, Version 2.0
 Group: System Environment/Daemons
@@ -175,6 +176,7 @@ Security (TLS) protocols.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
 sed -i 's/@RELEASE@/%{release}/' server/core.c
