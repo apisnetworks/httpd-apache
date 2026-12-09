@@ -22,7 +22,7 @@
 
 Summary: Apache HTTP Server
 Name: httpd
-Version: 2.4.71
+Version: 2.4.72
 Release: 2%{?dist}
 Epoch: %{epoch}
 URL: http://httpd.apache.org/
@@ -46,7 +46,7 @@ Patch2: apxs-apnscp.patch
 Patch3: httpd-2.4-force-symlinks-owner.patch
 Patch4: httpd-docroot-vpath.patch
 Patch5: httpd-2.4-suexec-pam.patch
-Patch6: httpd-2.4.58-server-addr-expr.patch
+Patch6: httpd-2.4.72-server-addr-expr.patch
 Patch7: log-quota-bypass.patch
 Patch8: httpd-msec-time.patch
 Patch9: httpd-reset-uri.patch
