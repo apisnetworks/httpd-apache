@@ -39,6 +39,9 @@ fi
 export LD_PRELOAD="" HOSTNAME
 declare -a PREDIRECTIVES
 
+SD_NOTIFY_SOCKET=${NOTIFY_SOCKET-}
+unset NOTIFY_SOCKET
+
 OPTIONS=${OPTIONS:-""}
 # shellcheck disable=SC2128
 if test -n "$PREDIRECTIVES" ; then
@@ -178,8 +181,9 @@ clean_semaphores() {
 # are expected to behave here.
 start() {
 	change_fcgi
-	if [[ -n $NOTIFY_SOCKET ]]; then
+	if [[ -n $SD_NOTIFY_SOCKET ]]; then
 		_releaseLock
+		export NOTIFY_SOCKET=$SD_NOTIFY_SOCKET
 		exec "$httpd" -T ${PREDIRECTIVES} ${OPTIONS} -f "/etc/httpd/conf/httpd.conf" -DFOREGROUND
 	fi
 
@@ -243,7 +247,7 @@ start() {
 	}
 
 stop() {
-	[[ -z $NOTIFY_SOCKET ]] && echo -n $"Stopping $prog: "
+	[[ -z $SD_NOTIFY_SOCKET ]] && echo -n $"Stopping $prog: "
 
 	get_personalities | while read -ra line ; do
 		SERVICE=${line[0]}
@@ -281,7 +285,7 @@ stop() {
 		sleep 0.25
 		str=${str}x
 	done
-	if [[ -z $NOTIFY_SOCKET ]]; then
+	if [[ -z $SD_NOTIFY_SOCKET ]]; then
 		echo_success
 		echo
 	fi
